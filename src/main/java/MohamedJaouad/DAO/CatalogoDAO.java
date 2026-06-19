@@ -21,6 +21,7 @@ public class CatalogoDAO {
         transaction.commit();
         System.out.println("lelemento " + nuovoElemento + " e stato correttamente salvato");
     }
+//    find by id\isbn
     public ElementiCatalogo findById(String id) {
         ElementiCatalogo found = em.find(ElementiCatalogo.class, UUID.fromString(id));
 
@@ -28,4 +29,22 @@ public class CatalogoDAO {
 
         return found;
     }
+    public void deleteByISBN(String isbn) {
+        EntityTransaction t = em.getTransaction();
+        t.begin();
+        try {
+            ElementiCatalogo found = em.createQuery(
+                    "SELECT e FROM ElementiCatalogo e WHERE e.isbn = :isbn",
+                    ElementiCatalogo.class
+            ).setParameter("isbn", isbn).getSingleResult();
+            em.remove(found);
+            System.out.println("\nelemento rimosso: " + found);
+        } catch (Exception ex) {
+            System.out.println("\nnessun elemento trovato con ISBN: " + isbn);
+        }
+        t.commit();
+    }
+
+
+
 }

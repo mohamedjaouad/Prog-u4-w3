@@ -91,6 +91,7 @@ public class Application {
         } catch (NotFoundException ex) {
             System.out.println(ex.getMessage());
         }
+        catalogoDAO.deleteByISBN("\n978044117271");
     }
 
 }
