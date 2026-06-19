@@ -102,6 +102,8 @@ public class Application {
         catalogoDAO.findByTitolo("wired italia");
 
         List<Prestito> prestitiAttivi = prestitoDAO.findPrestitiAttiviByTessera("T2001");
+
+        List<Prestito> prestitiScaduti = prestitoDAO.findPrestitiScaduti();
     }
 
 }

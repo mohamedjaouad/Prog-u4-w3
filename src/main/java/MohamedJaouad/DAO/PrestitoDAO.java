@@ -52,7 +52,20 @@ public class PrestitoDAO {
         }
 
         return results;
-
-
     }
+    public List<Prestito> findPrestitiScaduti() {
+            TypedQuery<Prestito> query = em.createQuery("SELECT p FROM Prestito p WHERE p.dataRestituzionePrevista < CURRENT_DATE AND p.dataRestituzioneEffettiva IS NULL", Prestito.class);
+            List<Prestito> results = query.getResultList();
+            if (results.isEmpty()) {
+                System.out.println("\nnessun prestito scaduto trovato");
+            } else {
+                System.out.println("\nprestiti scaduti e non restituiti:");
+                results.forEach(p ->
+                        System.out.println("titolo" + p.getElemento().getTitolo() + " \nutente: " + p.getUtente().getNome() + " " + p.getUtente().getCognome() +
+                                " \nscadenza: " + p.getDataRestituzionePrevista())
+                );
+            }
+            return results;
+    }
+
 }
