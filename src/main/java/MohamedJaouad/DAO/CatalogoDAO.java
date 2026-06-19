@@ -79,10 +79,24 @@ public class CatalogoDAO {
             }
             return results;
     }
+    public List<ElementiCatalogo> findByTitolo(String titolo) {
+            TypedQuery<ElementiCatalogo> query = em.createQuery(
+                    "SELECT e FROM ElementiCatalogo e WHERE LOWER(e.titolo) LIKE LOWER(:titolo)", ElementiCatalogo.class);
+            query.setParameter("titolo", titolo);
+            List<ElementiCatalogo> results = query.getResultList();
+            if (results.isEmpty()) {
+                System.out.println("\nnessun elemento trovato con titolo " + titolo );
+            } else {
+                System.out.println("\ni elementi trovati con titolo  " + titolo );
+                results.forEach(e ->
+                        System.out.println("\n" + e.getTitolo())
+                );
+            }
+            return results;
+        }
+    }
 
 
-
-}
 
 
 

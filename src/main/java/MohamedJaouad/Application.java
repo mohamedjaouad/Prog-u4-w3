@@ -15,6 +15,7 @@ import jakarta.persistence.Persistence;
 
 import java.time.LocalDate;
 
+
 public class Application {
     private static final EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("Prog-u4-w3");
     public static void main(String[] args) {
@@ -96,6 +97,10 @@ public class Application {
         catalogoDAO.findByAnno(2024);
 
         catalogoDAO.findByAutore("Frank Herbert");
+
+        catalogoDAO.findByTitolo("wired italia");
+
+
     }
 
 }
