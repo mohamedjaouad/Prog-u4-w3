@@ -94,6 +94,8 @@ public class Application {
         catalogoDAO.deleteByISBN("\n978044117271");
 
         catalogoDAO.findByAnno(2024);
+
+        catalogoDAO.findByAutore("Frank Herbert");
     }
 
 }

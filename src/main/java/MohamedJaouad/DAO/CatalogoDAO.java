@@ -2,6 +2,7 @@ package MohamedJaouad.DAO;
 
 import MohamedJaouad.Exception.NotFoundException;
 import MohamedJaouad.entities.ElementiCatalogo;
+import MohamedJaouad.entities.Libro;
 import MohamedJaouad.entities.Utente;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -31,6 +32,7 @@ public class CatalogoDAO {
 
         return found;
     }
+//    delete by isbn
     public void deleteByISBN(String isbn) {
         EntityTransaction t = em.getTransaction();
         t.begin();
@@ -46,6 +48,7 @@ public class CatalogoDAO {
         }
         t.commit();
     }
+//    Find by anno
     public List<ElementiCatalogo> findByAnno(int anno) {
             TypedQuery<ElementiCatalogo> query = em.createQuery(
                     "SELECT e FROM ElementiCatalogo e WHERE e.annoPubblicazione = :anno",
@@ -59,9 +62,25 @@ public class CatalogoDAO {
                 System.out.println("\ntrovati " + results.size() + " elementi per l'anno: " + anno);
             }
             return results;
-
-
     }
+//    find by autore
+    public List<Libro> findByAutore(String autore) {
+            TypedQuery<Libro> query = em.createQuery(
+                    "SELECT l FROM Libro l WHERE l.autore = :autore", Libro.class);
+            query.setParameter("autore", autore);
+            List<Libro> results = query.getResultList();
+            if (results.isEmpty()) {
+                System.out.println("\nnessun libro trovato per autore " + autore);
+            } else {
+                System.out.println("\n i libri trovati per autore " + autore );
+                results.forEach(libro ->
+                        System.out.println("\n" + libro.getTitolo())
+                );
+            }
+            return results;
+    }
+
+
 
 }
 
