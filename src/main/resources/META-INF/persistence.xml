@@ -4,6 +4,11 @@
              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd">
 
     <persistence-unit name="Prog-u4-w3">
+        <class>MohamedJaouad.entities.ElementiCatalogo</class>
+        <class>MohamedJaouad.entities.Libro</class>
+        <class>MohamedJaouad.entities.Rivista</class>
+        <class>MohamedJaouad.entities.Utente</class>
+        <class>MohamedJaouad.entities.Prestito</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/Prog-u4-w3"/>

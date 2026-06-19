@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-@Table(name="preatito")
+@Table(name="prestito")
 public class Prestito {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -37,6 +37,9 @@ public class Prestito {
         this.dataInizio = dataInizio;
         this.dataRestituzionePrevista = dataInizio.plusDays(30);
     }
+
+
+
     public UUID getId() {
         return id;
     }
@@ -58,6 +61,8 @@ public class Prestito {
         return dataRestituzioneEffettiva;
     }
 
+
+
     @Override
     public String toString() {
         return "Prestito{" +
@@ -69,4 +74,6 @@ public class Prestito {
                 ", elemento=" + elemento +
                 '}';
     }
+
+
 }
