@@ -5,7 +5,9 @@ import MohamedJaouad.entities.ElementiCatalogo;
 import MohamedJaouad.entities.Utente;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.TypedQuery;
 
+import java.util.List;
 import java.util.UUID;
 
 public class CatalogoDAO {
@@ -44,7 +46,24 @@ public class CatalogoDAO {
         }
         t.commit();
     }
+    public List<ElementiCatalogo> findByAnno(int anno) {
+            TypedQuery<ElementiCatalogo> query = em.createQuery(
+                    "SELECT e FROM ElementiCatalogo e WHERE e.annoPubblicazione = :anno",
+                    ElementiCatalogo.class
+            );
+            query.setParameter("anno", anno);
+            List<ElementiCatalogo> results = query.getResultList();
+            if (results.isEmpty()) {
+                System.out.println("\nnessun elemento trovato per anno: " + anno);
+            } else {
+                System.out.println("\ntrovati " + results.size() + " elementi per l'anno: " + anno);
+            }
+            return results;
 
 
+    }
 
 }
+
+
+

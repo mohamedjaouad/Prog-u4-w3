@@ -92,6 +92,8 @@ public class Application {
             System.out.println(ex.getMessage());
         }
         catalogoDAO.deleteByISBN("\n978044117271");
+
+        catalogoDAO.findByAnno(2024);
     }
 
 }
