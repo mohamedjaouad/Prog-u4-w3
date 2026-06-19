@@ -14,6 +14,7 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 public class Application {
@@ -100,7 +101,7 @@ public class Application {
 
         catalogoDAO.findByTitolo("wired italia");
 
-
+        List<Prestito> prestitiAttivi = prestitoDAO.findPrestitiAttiviByTessera("T2001");
     }
 
 }
